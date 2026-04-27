@@ -1,0 +1,39 @@
+1. Estructura de directorios
+Fallo: Carpeta registros mal nombrada y falta la carpeta borradores.
+
+Solución: Se renombró a bitacoras y se creó borradores.
+
+2. Archivos mal ubicados
+Fallo: cosmos.txt en la raíz y estrella.bak con extensión incorrecta.
+
+Solución: Se movió cosmos.txt a bitacoras/ y se renombró a estrella.conf.
+
+3. Permisos numéricos
+Fallo: cosmos.txt con permisos inseguros (644).
+
+Solución: Se aplicó chmod 640 (acceso solo para dueño y grupo).
+
+4. Permisos simbólicos
+Fallo: Script sin ejecución y configuración con escritura abierta a otros.
+
+Solución: Se aplicó u+x a galaxia.sh y o-w a estrella.conf.
+
+5. Bit SUID
+Fallo: galaxia.sh no heredaba privilegios del propietario.
+
+Solución: Se activó el bit con chmod u+s.
+
+6. Sticky bit
+Fallo: Usuarios externos podían borrar archivos en /tmp/nebula_zone.
+
+Solución: Se aplicó chmod +t al directorio.
+
+7. GPG: Generación y Cifrado
+Fallo: Falta de llaves y archivo de telemetría legible.
+
+Solución: Se creó la llave de aurora y se generó el archivo cosmos.txt.gpg.
+
+8. GPG: Firmas digitales
+Fallo: Firma de galaxia.sh corrupta y estrella.conf sin autenticar.
+
+Solución: Se re-firmó el .sig y se creó el archivo .asc.
